@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" role="img" aria-label="Ilustrasi Mobil Polisi Patroli">
+  <rect x="50" y="13" width="20" height="9" rx="4" fill="#2563EB"/>
+  <path d="M30 40 L40 22 H80 L92 40 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>
+  <polygon points="43,26 58,26 58,38 35,38" fill="#7DD3FC"/>
+  <polygon points="62,26 77,26 86,38 62,38" fill="#7DD3FC"/>
+  <rect x="14" y="38" width="92" height="22" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>
+  <rect x="16" y="45" width="88" height="7" fill="#1D4ED8"/>
+  <circle cx="34" cy="62" r="10.5" fill="#1E293B"/><circle cx="34" cy="62" r="4.8" fill="#E2E8F0"/>
+  <circle cx="86" cy="62" r="10.5" fill="#1E293B"/><circle cx="86" cy="62" r="4.8" fill="#E2E8F0"/>
+</svg>

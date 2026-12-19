@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+@theme {
+  /* Font (variabel diisi oleh next/font/google) */
+  --font-display: var(--font-fredoka), ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-nunito), "Segoe UI", system-ui, sans-serif;
+
+  /* Netral & permukaan */
+  --color-ink-900: #0B1F33;
+  --color-ink-700: #3E5873;
+  --color-ink-400: #9FB3C8;
+  --color-line: #DCE4EE;
+  --color-cream: #FFF8EA;
+  --color-surface: #FFFFFF;
+  --color-sky-soft: #EAF3FF;
+  --color-navy: #0F2E5C;
+  --color-navy-edge: #0A1F3F;
+
+  /* Brand & aksi */
+  --color-sun: #FFC21A;
+  --color-sun-edge: #8A6100;
+  --color-sun-soft: #FFF4CC;
+  --color-sun-ink: #8A6100;
+  --color-link: #2B5CC7;
+
+  /* Umpan balik */
+  --color-success: #15803D;
+  --color-success-soft: #DCFCE7;
+  --color-success-ink: #14532D;
+  --color-retry: #B42318;
+  --color-retry-soft: #FEE4E2;
+
+  /* Tema 4 kendaraan prioritas */
+  --color-damkar: #C62828;
+  --color-damkar-edge: #8E1B1B;
+  --color-damkar-soft: #FDECEC;
+  --color-damkar-ink: #9F1D1D;
+
+  --color-ambulans: #0F766E;
+  --color-ambulans-edge: #0A524D;
+  --color-ambulans-soft: #E0F5F3;
+  --color-ambulans-ink: #115E59;
+
+  --color-polisi: #1D4ED8;
+  --color-polisi-edge: #1E3A8A;
+  --color-polisi-soft: #E6EEFF;
+  --color-polisi-ink: #1E3A8A;
+
+  --color-jenazah: #475569;
+  --color-jenazah-edge: #334155;
+  --color-jenazah-soft: #EEF2F6;
+  --color-jenazah-ink: #334155;
+
+  /* Tema 3 peran pengguna jalan */
+  --color-mobil: #C2410C;
+  --color-mobil-edge: #8A2E08;
+  --color-mobil-soft: #FFEDD5;
+  --color-mobil-ink: #9A3412;
+
+  --color-motor: #6D28D9;
+  --color-motor-edge: #4C1D95;
+  --color-motor-soft: #F1EAFE;
+  --color-motor-ink: #5B21B6;
+
+  --color-pejalan: #BE185D;
+  --color-pejalan-edge: #831843;
+  --color-pejalan-soft: #FCE7F3;
+  --color-pejalan-ink: #9D174D;
+
+  /* Radius */
+  --radius-btn: 1rem;
+  --radius-card: 1.5rem;
+  --radius-chip: 9999px;
+
+  /* Bayangan taktil */
+  --shadow-card: 0 2px 0 0 #DCE4EE, 0 8px 24px -12px rgb(15 46 92 / 0.18);
+  --shadow-lift: 0 4px 0 0 #DCE4EE, 0 16px 32px -12px rgb(15 46 92 / 0.25);
+
+  /* Easing */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Breakpoint eksplisit */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-ink-900);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink-900);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
+
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: #FFD54F;
+  }
+
+  /* Variabel tema dinamis per kendaraan dan peran pengguna jalan */
+  [data-theme="damkar"] {
+    --t: var(--color-damkar);
+    --t-edge: var(--color-damkar-edge);
+    --t-soft: var(--color-damkar-soft);
+    --t-ink: var(--color-damkar-ink);
+  }
+  [data-theme="ambulans"] {
+    --t: var(--color-ambulans);
+    --t-edge: var(--color-ambulans-edge);
+    --t-soft: var(--color-ambulans-soft);
+    --t-ink: var(--color-ambulans-ink);
+  }
+  [data-theme="polisi"] {
+    --t: var(--color-polisi);
+    --t-edge: var(--color-polisi-edge);
+    --t-soft: var(--color-polisi-soft);
+    --t-ink: var(--color-polisi-ink);
+  }
+  [data-theme="jenazah"] {
+    --t: var(--color-jenazah);
+    --t-edge: var(--color-jenazah-edge);
+    --t-soft: var(--color-jenazah-soft);
+    --t-ink: var(--color-jenazah-ink);
+  }
+  [data-theme="mobil"] {
+    --t: var(--color-mobil);
+    --t-edge: var(--color-mobil-edge);
+    --t-soft: var(--color-mobil-soft);
+    --t-ink: var(--color-mobil-ink);
+  }
+  [data-theme="motor"] {
+    --t: var(--color-motor);
+    --t-edge: var(--color-motor-edge);
+    --t-soft: var(--color-motor-soft);
+    --t-ink: var(--color-motor-ink);
+  }
+  [data-theme="pejalan"] {
+    --t: var(--color-pejalan);
+    --t-edge: var(--color-pejalan-edge);
+    --t-soft: var(--color-pejalan-soft);
+    --t-ink: var(--color-pejalan-ink);
+  }
+
+  /* Hormati preferensi sistem maupun toggle manual "Kurangi Gerakan" */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  html[data-reduce-motion="true"] *,
+  html[data-reduce-motion="true"] *::before,
+  html[data-reduce-motion="true"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Mode imersif saat bermain Game 3D di HP */
+  body[data-immersive="true"] .bottom-tab-bar {
+    display: none !important;
+  }
+}
+
+/* Pola marka jalan halus untuk latar hero & stage 3D */
+.road-pattern {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(15 46 92 / 0.04) 0px,
+    rgb(15 46 92 / 0.04) 14px,
+    transparent 14px,
+    transparent 28px
+  );
+}
+
+.road-pattern-dark {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0.06) 0px,
+    rgb(255 255 255 / 0.06) 24px,
+    transparent 24px,
+    transparent 44px
+  );
+}
+
+/* Progress bar bergaris diagonal halus */
+.progress-stripes {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 50%,
+    rgb(255 255 255 / 0.22) 50%,
+    rgb(255 255 255 / 0.22) 100%
+  );
+  background-size: 16px 16px;
+}
+
+/* Keyframes animasi ramah anak */
+@keyframes pulseHalo {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.62;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes popCorrect {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shakeWrong {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@keyframes starPop {
+  0% { transform: scale(0.4); opacity: 0; }
+  70% { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes radarVignette {
+  0%, 100% {
+    box-shadow: inset 0 0 0 6px rgb(198 40 40 / 0.18), inset 0 0 40px rgb(198 40 40 / 0.15);
+  }
+  50% {
+    box-shadow: inset 0 0 0 6px rgb(29 78 216 / 0.32), inset 0 0 56px rgb(198 40 40 / 0.36);
+  }
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(180px) rotate(420deg); opacity: 0; }
+}
+
+.animate-pulse-halo {
+  animation: pulseHalo 2.4s ease-in-out infinite;
+}
+
+.animate-pop-correct {
+  animation: popCorrect 280ms var(--ease-bounce);
+}
+
+.animate-shake-wrong {
+  animation: shakeWrong 240ms ease-in-out;
+}
+
+.animate-star-pop {
+  animation: starPop 320ms var(--ease-bounce) both;
+}
+
+.animate-fade-slide-in {
+  animation: fadeSlideIn 280ms var(--ease-out-soft) both;
+}
+
+.animate-radar-vignette {
+  animation: radarVignette 1s ease-in-out infinite;
+}
+
+/* Gaya dialog native sheet */
+dialog.mas-sheet::backdrop {
+  background: rgb(11 31 51 / 0.52);
+  backdrop-filter: blur(2px);
+}
+
+dialog.mas-sheet[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Gaya cetak khusus halaman /pendamping */
+@media print {
+  header,
+  footer,
+  .bottom-tab-bar,
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  html {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Minggir, Ada Sirene! — Game Edukasi Kendaraan Prioritas",
+  "short_name": "Ada Sirene!",
+  "description": "Game edukasi interaktif 3D, audio spasial, video resmi, dan kuis untuk anak SD tentang kendaraan prioritas di Indonesia.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF8EA",
+  "theme_color": "#0F2E5C",
+  "lang": "id-ID",
+  "icons": [
+    {
+      "src": "/assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
